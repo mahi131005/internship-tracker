@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPTEL Internship Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-graduation-cap"></i> NPTEL Internship Tracker</h1>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Smart Reminder Banner -->
+        <div id="meetingBanner" class="banner meeting-banner" style="display: none;">
+            <i class="fas fa-bullhorn banner-icon"></i>
+            <span class="banner-text">Stand-up meeting today at 08:45 PM</span>
+        </div>
+
+        <!-- Milestone Celebration Banner -->
+        <div id="milestoneBanner" class="banner milestone-banner" style="display: none;">
+            <i class="fas fa-trophy banner-icon"></i>
+            <span class="banner-text" id="milestoneText"></span>
+            <button id="closeMilestone" class="close-banner">×</button>
+        </div>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Activities Tracker -->
+            <section class="card">
+                <h2>
+                    <i class="fas fa-tasks section-icon"></i>
+                    Activities
+                </h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <input type="checkbox" id="activity1" class="activity-checkbox">
+                        <label for="activity1">
+                            <span class="activity-name">Zoho Photo Update</span>
+                            <span class="activity-deadline completed-deadline">Deadline: 25th Jan</span>
+                        </label>
+                    </div>
+                    <div class="activity-item">
+                        <input type="checkbox" id="activity2" class="activity-checkbox">
+                        <label for="activity2">
+                            <span class="activity-name">LinkedIn Post</span>
+                            <span class="activity-deadline completed-deadline">Deadline: 27th Jan</span>
+                        </label>
+                    </div>
+                    <div class="activity-item">
+                        <input type="checkbox" id="activity3" class="activity-checkbox">
+                        <label for="activity3">
+                            <span class="activity-name">Blog</span>
+                            <span class="activity-deadline">No deadline yet</span>
+                        </label>
+                    </div>
+                    <div class="activity-item">
+                        <input type="checkbox" id="activity4" class="activity-checkbox">
+                        <label for="activity4">
+                            <span class="activity-name">Vlog</span>
+                            <span class="activity-deadline">No deadline yet</span>
+                        </label>
+                    </div>
+                    <div class="activity-item">
+                        <input type="checkbox" id="activity5" class="activity-checkbox">
+                        <label for="activity5">
+                            <span class="activity-name">Endorsements</span>
+                            <span class="activity-deadline">No deadline yet</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ViBe Platform Progress -->
+            <section class="card">
+                <h2>
+                    <i class="fas fa-book-open section-icon"></i>
+                    ViBe Platform Progress
+                </h2>
+                <div class="vibe-list">
+                    <div class="vibe-item">
+                        <input type="checkbox" id="vibe25" class="vibe-checkbox">
+                        <label for="vibe25">
+                            <span class="vibe-milestone">25% Complete</span>
+                            <span class="vibe-deadline completed-deadline">29th Jan</span>
+                        </label>
+                    </div>
+                    <div class="vibe-item">
+                        <input type="checkbox" id="vibe50" class="vibe-checkbox">
+                        <label for="vibe50">
+                            <span class="vibe-milestone">50% Complete</span>
+                            <span class="vibe-deadline">5th Feb</span>
+                        </label>
+                    </div>
+                    <div class="vibe-item">
+                        <input type="checkbox" id="vibe75" class="vibe-checkbox">
+                        <label for="vibe75">
+                            <span class="vibe-milestone">75% Complete</span>
+                            <span class="vibe-deadline">12th Feb</span>
+                        </label>
+                    </div>
+                    <div class="vibe-item">
+                        <input type="checkbox" id="vibe100" class="vibe-checkbox">
+                        <label for="vibe100">
+                            <span class="vibe-milestone">100% Complete</span>
+                            <span class="vibe-deadline">19th Feb</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Case Study Weekly Deadlines -->
+            <section class="card">
+                <h2>
+                    <i class="fas fa-calendar-alt section-icon"></i>
+                    Case Study Weekly Deadlines
+                </h2>
+                <div class="weekly-deadlines">
+                    <div class="week-item">
+                        <span class="week-label">Week 1</span>
+                        <span class="week-deadline">19th Feb - 6 case studies</span>
+                    </div>
+                    <div class="week-item">
+                        <span class="week-label">Week 2</span>
+                        <span class="week-deadline">26th Feb - 12 case studies</span>
+                    </div>
+                    <div class="week-item">
+                        <span class="week-label">Week 3</span>
+                        <span class="week-deadline">5th Mar - 12 case studies</span>
+                    </div>
+                    <div class="week-item">
+                        <span class="week-label">Week 4</span>
+                        <span class="week-deadline">12th Mar - 12 case studies</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Domain-wise Case Studies -->
+            <section class="card">
+                <h2>
+                    <i class="fas fa-code section-icon"></i>
+                    Domain-wise Case Studies
+                </h2>
+                <div class="domain-grid">
+                    <div class="domain-card" data-domain="typescript">
+                        <div class="domain-header">
+                            <h3>TypeScript</h3>
+                            <span class="domain-count" id="typescript-count">0/19</span>
+                        </div>
+                        <div class="domain-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="typescript-progress"></div>
+                            </div>
+                        </div>
+                        <button class="domain-button">View Cases</button>
+                    </div>
+
+                    <div class="domain-card" data-domain="react">
+                        <div class="domain-header">
+                            <h3>React</h3>
+                            <span class="domain-count" id="react-count">0/10</span>
+                        </div>
+                        <div class="domain-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="react-progress"></div>
+                            </div>
+                        </div>
+                        <button class="domain-button">View Cases</button>
+                    </div>
+
+                    <div class="domain-card" data-domain="mongodb">
+                        <div class="domain-header">
+                            <h3>MongoDB</h3>
+                            <span class="domain-count" id="mongodb-count">0/13</span>
+                        </div>
+                        <div class="domain-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="mongodb-progress"></div>
+                            </div>
+                        </div>
+                        <button class="domain-button">View Cases</button>
+                    </div>
+
+                    <div class="domain-card" data-domain="express">
+                        <div class="domain-header">
+                            <h3>Express</h3>
+                            <span class="domain-count" id="express-count">0/10</span>
+                        </div>
+                        <div class="domain-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="express-progress"></div>
+                            </div>
+                        </div>
+                        <button class="domain-button">View Cases</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Attendance Tracker -->
+            <section class="card">
+                <h2>
+                    <i class="fas fa-check-circle section-icon"></i>
+                    Daily Attendance
+                </h2>
+                <div id="attendanceContainer" class="attendance-container">
+                    <!-- Dynamically generated attendance checkboxes -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Stay focused, keep learning! <i class="fas fa-rocket"></i></p>
+        </footer>
+    </div>
+
+    <!-- Case Study Modal -->
+    <div id="caseStudyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamically generated checkboxes -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Confirmation Popup -->
+    <div id="attendancePopup" class="popup">
+        <div class="popup-content">
+            <i class="fas fa-check-circle popup-icon"></i>
+            <h3>Attendance Marked!</h3>
+            <p>Your attendance has been successfully recorded for today.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
